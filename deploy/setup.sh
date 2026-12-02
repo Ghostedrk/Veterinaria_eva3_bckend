@@ -121,7 +121,7 @@ systemctl enable nginx
 systemctl reload nginx || systemctl restart nginx
 
 sleep 2
-if curl -sf -o /dev/null -H "Host: localhost" http://127.0.0.1/ingresar/; then
+if curl -sf -o /dev/null -H "Host: localhost" -H "X-Forwarded-Proto: https" http://127.0.0.1:8000/ingresar/; then
     echo "==> PetCare responde correctamente."
 else
     echo "!! PetCare no respondió. Revisa: sudo journalctl -u petcare -n 50" >&2

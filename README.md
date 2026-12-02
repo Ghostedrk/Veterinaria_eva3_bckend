@@ -2,7 +2,7 @@
 
 **Aplicación desplegada en AWS EC2:** [https://petcare-sfvet.duckdns.org/](https://petcare-sfvet.duckdns.org/) · Django Admin: [https://petcare-sfvet.duckdns.org/admin/](https://petcare-sfvet.duckdns.org/admin/)
 
-**IP pública de EC2:** [http://44.213.33.107/](http://44.213.33.107/), que redirige al dominio con HTTPS.
+**EC2 backend:** IP elástica `44.213.33.107`. Por seguridad no sirve la interfaz web por IP ni por su DNS de EC2 (HTTP responde 403 y HTTPS rechaza la conexión); solo atiende al dominio, que usan API Gateway y el panel de administración. La interfaz para usuarios es el frontend: [http://100.28.58.152/](http://100.28.58.152/).
 
 Panel interno para el Proyecto 1 de la Evaluación 3 de Desarrollo Backend, cuyo caso académico se llama PetCare. La interfaz lleva el nombre y el logo entregados por el estudiante. El diseño "Huellas" toma el verde y el café del logo, usa un menú lateral y muestra la agenda y la ficha clínica de cada mascota como un camino de huellas. Se adapta a pantallas de celular.
 
@@ -175,7 +175,7 @@ Navegador ──HTTP:80──▶ Nginx ──▶ Gunicorn (127.0.0.1:8000) ─�
    sudo petcare-manage createsuperuser
    ```
 
-4. Abre `http://44.213.33.107/` en el navegador. Con HTTPS activado, redirige a `https://petcare-sfvet.duckdns.org/`.
+4. Abre `https://petcare-sfvet.duckdns.org/` en el navegador. Con HTTPS activado, la IP de la EC2 ya no sirve la interfaz (403).
 
 `setup.sh` se puede volver a ejecutar sin perder datos. Instala PostgreSQL, Nginx y Python, crea la base y su usuario con una clave aleatoria, y genera `/etc/petcare/petcare.env` con `PETCARE_DEBUG=0` y una `SECRET_KEY` propia. Después aplica las migraciones, ejecuta `collectstatic` y deja los servicios activos al arrancar. La IP y el DNS públicos se agregan solos a `ALLOWED_HOSTS` en cada inicio, porque en AWS Academy la IP cambia al reiniciar el laboratorio.
 

@@ -343,6 +343,7 @@ Al iniciar sesión, si el hash usa un algoritmo o costo antiguo, Django lo **act
 - **Mapeo de parámetros de la integración:** sobrescribe `header.x-petcare-gateway` con un secreto compartido. `clinic/middleware.py` rechaza con **403** toda solicitud a `/api/` que llegue a la EC2 sin esa cabecera. Así **no se puede saltar el rate limit** llamando directo a la IP del backend (E17).
 - **Throttling de la etapa `$default`:** **2 solicitudes por segundo y ráfaga de 5**.
 - **Defensa en profundidad:** el login de Django además limita a 10 intentos por minuto (`ScopedRateThrottle`).
+- **La EC2 backend no sirve la interfaz por IP:** Nginx solo atiende el dominio. Por `http://44.213.33.107/` (o el DNS de EC2) responde **403** y por HTTPS **rechaza el saludo TLS** (`ssl_reject_handshake`). Además, Django ya no acepta la IP ni el DNS de EC2 en `ALLOWED_HOSTS`. La interfaz para usuarios es solo el frontend (`http://100.28.58.152/`).
 
 ### 6.3 Prueba (E16)
 

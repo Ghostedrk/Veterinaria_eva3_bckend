@@ -12,7 +12,11 @@ TOKEN=$(curl -sf -m 2 -X PUT "$META/api/token" -H "X-aws-ec2-metadata-token-ttl-
 meta() {
     curl -sf -m 2 -H "X-aws-ec2-metadata-token: $TOKEN" "$META/meta-data/$1" || true
 }
-if [[ -n "$TOKEN" ]]; then
+if [[ -f /etc/petcare/https-domain ]]; then
+    # Con dominio y HTTPS, Django solo acepta el dominio: la IP y el DNS de EC2 se
+    # rechazan (la interfaz web no debe abrirse escribiendo la IP del backend).
+    :
+elif [[ -n "$TOKEN" ]]; then
     for value in "$(meta public-ipv4)" "$(meta public-hostname)" "$(meta local-ipv4)"; do
         [[ -n "$value" ]] && HOSTS="$HOSTS,$value"
     done
