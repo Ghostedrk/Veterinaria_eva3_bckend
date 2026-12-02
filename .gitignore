@@ -6,3 +6,5 @@ __pycache__/
 staticfiles/
 
 media/
+evidencias/
+docs/tools/node_modules/

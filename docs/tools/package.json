@@ -1,0 +1,7 @@
+{
+  "name": "petcare-informe",
+  "private": true,
+  "description": "Genera docs/Informe_EVA4_PetCare.docx desde docs/INFORME_EVA4.md y la carpeta evidencias/",
+  "scripts": { "informe": "node generar_informe_docx.js" },
+  "dependencies": { "docx": "^9.5.1", "image-size": "^1.2.1" }
+}
